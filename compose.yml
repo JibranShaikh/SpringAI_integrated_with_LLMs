@@ -3,4 +3,4 @@ services:
     image: 'qdrant/qdrant:latest'
     ports:
       - '6333:6333' #for http protocol
-      - '6334-6334' #for gRPC protocol
+      - '6334:6334' #for gRPC protocol

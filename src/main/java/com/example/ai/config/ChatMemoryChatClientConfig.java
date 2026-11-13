@@ -38,12 +38,13 @@ public class ChatMemoryChatClientConfig {
     @Bean("chatMemoryChatClient")
     public ChatClient originalChatClient(OpenAiChatModel openAiChatModel, ChatMemory chatMemory){
         Advisor loggerAdvisor  = new SimpleLoggerAdvisor();
+        TokenUsageAdvisor tokenUsageAdvisor = new TokenUsageAdvisor();
         //You add chatMemory below because MessageChatMemoryAdvisor has its instance.
         Advisor memoryAdvisor = MessageChatMemoryAdvisor
-                .builder(chatMemory)
+                    .builder(chatMemory)
                 .build();
         return ChatClient.builder(openAiChatModel)
-                .defaultAdvisors(List.of(loggerAdvisor, memoryAdvisor))
+                .defaultAdvisors(List.of(loggerAdvisor, memoryAdvisor, tokenUsageAdvisor))
                 .build();
     }
 }

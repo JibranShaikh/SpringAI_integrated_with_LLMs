@@ -48,6 +48,7 @@ public class ChatClientConfig {
         OpenAiChatOptions.Builder options = OpenAiChatOptions.builder()
                 .model(ChatModel.GPT_5_4_NANO.asString())
                 .temperature(0.8)
+                .frequencyPenalty(1.0);
 
                 ;
                 //.maxCompletionTokens(10);
