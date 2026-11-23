@@ -30,7 +30,7 @@ public class PdfDataLoader {
         List<Document> docs = tikaDocumentReader.get();
         /// The TokenSplitter will split the document into smaller chunks.
         TokenTextSplitter tokenTextSplitter = TokenTextSplitter.builder()
-                        .withChunkSize(100) /// no of tokens per chunk
+                        .withChunkSize(200) /// no of tokens per chunk
                         .withMaxNumChunks(400) ///  max tokens per chunk
                         .build();
         vectorStore.add(tokenTextSplitter.split(docs));
