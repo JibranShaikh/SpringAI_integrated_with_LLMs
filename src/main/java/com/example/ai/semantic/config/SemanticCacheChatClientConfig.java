@@ -16,7 +16,7 @@ public class SemanticCacheChatClientConfig {
     /// Wherever Im using this bean SemanticCacheChatClient, the semanticCacheAdvisor
     /// will start working. This semanticCacheAdvisor has the semanticCache which has the redis cache
     /// This cache will save the question and the answer for it. So the next time if a similar question
-    /// is asked it will give the answer from cache and not hot the LLM.
+    /// is asked it will give the answer from cache and not hit the LLM.
     @Bean("SemanticCacheChatClient")
     public ChatClient chatClient(ChatClient.Builder chatClienttBuilder,
                                  SemanticCacheAdvisor semanticCacheAdvisor){

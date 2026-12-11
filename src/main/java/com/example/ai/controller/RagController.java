@@ -3,17 +3,12 @@ package com.example.ai.controller;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.memory.ChatMemory;
-import org.springframework.ai.document.Document;
-import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/rag")
@@ -28,14 +23,17 @@ public class RagController {
     private final ChatClient chatClient;
     private final VectorStore vectorStore;
     private final ChatClient webSearchClient;
+    private final ChatClient ragChatClient;
 
 
     public RagController(@Qualifier("chatMemoryChatClient") ChatClient chatClient,
                          VectorStore vectorStore,
-                         @Qualifier("webSearchRAGChatClient") ChatClient webSearchClient) {
+                         @Qualifier("webSearchRAGChatClient") ChatClient webSearchClient,
+                         @Qualifier("ragChatClient") ChatClient ragChatClient) {
         this.chatClient = chatClient;
         this.vectorStore = vectorStore;
         this.webSearchClient = webSearchClient;
+        this.ragChatClient = ragChatClient;
     }
 
     @GetMapping("/random/chat")
@@ -84,7 +82,7 @@ public class RagController {
 //        String similarContext = similarDocs.stream().map(Document::getText)
 //                .collect(Collectors.joining(System.lineSeparator()));
 //        System.out.println(similarContext);
-        String result = chatClient.prompt()
+        String result = ragChatClient.prompt()
 //                .system(promptSystemSpec ->
 //                        promptSystemSpec.text(pdfPromptTemplate)
 //                                .param("documents", similarContext)

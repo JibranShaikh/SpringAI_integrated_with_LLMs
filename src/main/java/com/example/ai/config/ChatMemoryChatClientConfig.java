@@ -16,12 +16,8 @@ import org.springframework.ai.chat.memory.repository.jdbc.JdbcChatMemoryReposito
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.ai.openai.OpenAiChatOptions;
 import org.springframework.ai.rag.advisor.RetrievalAugmentationAdvisor;
-import org.springframework.ai.rag.preretrieval.query.transformation.TranslationQueryTransformer;
-import org.springframework.ai.rag.retrieval.search.VectorStoreDocumentRetriever;
-import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Primary;
 
 import java.util.List;
 
@@ -53,26 +49,10 @@ public class ChatMemoryChatClientConfig {
                 .build();
         return ChatClient.builder(openAiChatModel)
                 .defaultAdvisors(List.of(
-                        loggerAdvisor, memoryAdvisor, tokenUsageAdvisor,
+                        loggerAdvisor, tokenUsageAdvisor,
+                        memoryAdvisor,
                         retrievalAugmentationAdvisor, semanticCacheAdvisor
                 ))
-                .build();
-    }
-
-
-    @Bean
-    RetrievalAugmentationAdvisor retrievalAugmentationAdvisor(VectorStore vectorStore,
-                                                              ChatClient.Builder chatCLlientBuilder){
-        return RetrievalAugmentationAdvisor.builder()
-                /// here using the pre-retrieval process we are translating the prompt message of the user
-                /// into english language.
-                .queryTransformers(TranslationQueryTransformer.builder()
-                        .chatClientBuilder(chatCLlientBuilder.clone())
-                        .targetLanguage("english").build())
-                .documentRetriever(
-                VectorStoreDocumentRetriever.builder().vectorStore(vectorStore)
-                        .topK(3).similarityThreshold(0.5).build())
-                .documentPostProcessors(PIIMaskingDocumentPostProcessor.builder())
                 .build();
     }
 }
